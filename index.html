@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Study Planner 📚</h1>
+            <p>Plan smart. Study better. Achieve more.</p>
+        </div>
+        <button id="themeBtn">🌙</button>
+    </header>
+
+    <section class="stats">
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <h2 id="totalTasks">0</h2>
+        </div>
+        <div class="card">
+            <h3>Completed</h3>
+            <h2 id="completedTasks">0</h2>
+        </div>
+        <div class="card">
+            <h3>Pending</h3>
+            <h2 id="pendingTasks">0</h2>
+        </div>
+        <div class="card">
+            <h3>Study Streak 🔥</h3>
+            <h2 id="streak">0 days</h2>
+        </div>
+    </section>
+
+    <section class="progress card">
+        <h2>Today's Progress</h2>
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+        <p id="progressText">0% completed</p>
+    </section>
+
+    <section class="card">
+        <h2>Add Study Task</h2>
+
+        <form id="taskForm">
+            <input type="text" id="taskName"
+                placeholder="Enter task name" required>
+
+            <input type="text" id="subject"
+                placeholder="Subject" required>
+
+            <input type="date" id="deadline" required>
+
+            <select id="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <button type="submit" id="submitBtn">
+                Add Task
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>My Study Tasks</h2>
+
+        <div class="filters">
+            <button onclick="filterTasks('All')">All</button>
+            <button onclick="filterTasks('Pending')">Pending</button>
+            <button onclick="filterTasks('Completed')">Completed</button>
+        </div>
+
+        <div id="taskList"></div>
+    </section>
+
+    <section class="card timer">
+        <h2>Pomodoro Timer 🍅</h2>
+
+        <h1 id="timerDisplay">25:00</h1>
+
+        <p id="timerMode">Study Time</p>
+
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+        <button id="modeBtn">Take a Break</button>
+    </section>
+
+    <section class="card">
+        <h2>Weekly Productivity</h2>
+        <div id="weeklyChart" class="chart"></div>
+    </section>
+
+    <section class="quote card">
+        <h2>Daily Motivation ✨</h2>
+        <p id="quote"></p>
+        <button id="quoteBtn">New Quote</button>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
